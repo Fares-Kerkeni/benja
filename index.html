@@ -1,0 +1,1657 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>10km Brunoy — 6 Juin</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0a0a0a;
+        --surface: #141414;
+        --card: #1a1a1a;
+        --accent: #c8ff47;
+        --accent2: #ff5e3a;
+        --accent3: #47c8ff;
+        --text: #efefef;
+        --muted: #777;
+        --border: #252525;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        min-height: 100vh;
+      }
+
+      /* HERO */
+      .hero {
+        padding: 52px 20px 36px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        bottom: -60px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 320px;
+        height: 120px;
+        background: radial-gradient(
+          ellipse,
+          rgba(200, 255, 71, 0.12) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .hero-eyebrow {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 3px;
+        color: var(--accent);
+        text-transform: uppercase;
+        margin-bottom: 12px;
+        opacity: 0;
+        animation: up 0.5s ease forwards 0.1s;
+      }
+      .hero h1 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(64px, 18vw, 110px);
+        line-height: 0.85;
+        letter-spacing: 3px;
+        opacity: 0;
+        animation: up 0.5s ease forwards 0.2s;
+      }
+      .hero h1 em {
+        color: var(--accent);
+        font-style: normal;
+      }
+      .hero-loc {
+        margin-top: 14px;
+        font-size: 14px;
+        color: var(--muted);
+        opacity: 0;
+        animation: up 0.5s ease forwards 0.3s;
+      }
+      .hero-loc strong {
+        color: var(--text);
+      }
+
+      .chips {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 24px;
+        opacity: 0;
+        animation: up 0.5s ease forwards 0.4s;
+      }
+      .chip {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        padding: 6px 14px;
+        border-radius: 100px;
+        letter-spacing: 1px;
+      }
+      .chip-green {
+        background: rgba(200, 255, 71, 0.12);
+        color: var(--accent);
+        border: 1px solid rgba(200, 255, 71, 0.25);
+      }
+      .chip-orange {
+        background: rgba(255, 94, 58, 0.12);
+        color: var(--accent2);
+        border: 1px solid rgba(255, 94, 58, 0.25);
+      }
+      .chip-blue {
+        background: rgba(71, 200, 255, 0.12);
+        color: var(--accent3);
+        border: 1px solid rgba(71, 200, 255, 0.25);
+      }
+
+      /* TABS */
+      .tabs {
+        display: flex;
+        gap: 4px;
+        padding: 20px 16px 0;
+        opacity: 0;
+        animation: up 0.5s ease forwards 0.5s;
+      }
+      .tab {
+        flex: 1;
+        padding: 11px 6px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .tab.active {
+        background: var(--accent);
+        color: #000;
+        border-color: var(--accent);
+      }
+
+      /* PANELS */
+      .panel {
+        display: none;
+        padding: 16px 16px 80px;
+      }
+      .panel.active {
+        display: block;
+        animation: up 0.3s ease forwards;
+      }
+
+      /* WEEK HEADER */
+      .week-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 24px 0 10px;
+      }
+      .week-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 32px;
+        letter-spacing: 2px;
+      }
+      .week-badge {
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        font-weight: 500;
+        padding: 3px 10px;
+        border-radius: 100px;
+        letter-spacing: 1px;
+      }
+      .wb-build {
+        background: rgba(71, 200, 255, 0.15);
+        color: var(--accent3);
+      }
+      .wb-peak {
+        background: rgba(200, 255, 71, 0.15);
+        color: var(--accent);
+      }
+      .wb-taper {
+        background: rgba(255, 94, 58, 0.15);
+        color: var(--accent2);
+      }
+
+      /* DAY CARD */
+      .day-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        margin-bottom: 10px;
+        overflow: hidden;
+        transition: border-color 0.2s;
+      }
+      .day-card:hover {
+        border-color: #333;
+      }
+
+      .day-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 16px;
+        cursor: pointer;
+        user-select: none;
+      }
+      .day-num {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        color: var(--muted);
+        flex-shrink: 0;
+        width: 28px;
+      }
+      .day-name {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 20px;
+        letter-spacing: 1px;
+        flex: 1;
+      }
+      .day-tag {
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 1px;
+        padding: 3px 10px;
+        border-radius: 100px;
+      }
+      .tag-run {
+        background: rgba(200, 255, 71, 0.12);
+        color: var(--accent);
+      }
+      .tag-rest {
+        background: rgba(119, 119, 119, 0.12);
+        color: var(--muted);
+      }
+      .tag-frac {
+        background: rgba(71, 200, 255, 0.12);
+        color: var(--accent3);
+      }
+      .tag-race {
+        background: rgba(255, 94, 58, 0.2);
+        color: var(--accent2);
+      }
+
+      .chevron {
+        width: 16px;
+        height: 16px;
+        color: var(--muted);
+        flex-shrink: 0;
+        transition: transform 0.3s;
+      }
+      .day-card.open .chevron {
+        transform: rotate(180deg);
+      }
+
+      .day-body {
+        display: none;
+        padding: 0 16px 16px;
+        border-top: 1px solid var(--border);
+      }
+      .day-card.open .day-body {
+        display: block;
+      }
+
+      .sec-label {
+        font-family: "DM Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 14px 0 7px;
+      }
+
+      /* RUN BLOCK */
+      .run-block {
+        background: rgba(200, 255, 71, 0.04);
+        border: 1px solid rgba(200, 255, 71, 0.12);
+        border-radius: 10px;
+        padding: 12px 14px;
+      }
+      .run-block-title {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 4px;
+      }
+      .run-block-desc {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+      .run-metas {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .run-meta {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: var(--surface);
+      }
+      .rm-green {
+        color: var(--accent);
+      }
+      .rm-blue {
+        color: var(--accent3);
+      }
+      .rm-orange {
+        color: var(--accent2);
+      }
+
+      /* FRACTONNÉ */
+      .frac-block {
+        background: rgba(71, 200, 255, 0.04);
+        border: 1px solid rgba(71, 200, 255, 0.12);
+        border-radius: 10px;
+        padding: 12px 14px;
+      }
+
+      /* MEALS */
+      .meal-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 9px 11px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        margin-bottom: 6px;
+      }
+      .meal-icon {
+        font-size: 18px;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .meal-info {
+        flex: 1;
+      }
+      .meal-name {
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 2px;
+      }
+      .meal-desc {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .meal-kcal {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        color: var(--accent);
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .total-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 9px 12px;
+        margin-top: 4px;
+        background: rgba(200, 255, 71, 0.06);
+        border: 1px solid rgba(200, 255, 71, 0.15);
+        border-radius: 9px;
+      }
+      .total-row span {
+        font-family: "DM Mono", monospace;
+        font-size: 12px;
+      }
+      .total-row .tv {
+        color: var(--accent);
+      }
+
+      .tip {
+        background: rgba(71, 200, 255, 0.06);
+        border: 1px solid rgba(71, 200, 255, 0.15);
+        border-radius: 9px;
+        padding: 10px 13px;
+        font-size: 12px;
+        color: var(--accent3);
+        line-height: 1.65;
+        margin-top: 8px;
+      }
+
+      /* RACE DAY */
+      .race-hero {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 94, 58, 0.12),
+          rgba(200, 255, 71, 0.06)
+        );
+        border: 1px solid rgba(255, 94, 58, 0.3);
+        border-radius: 16px;
+        padding: 24px;
+        text-align: center;
+        margin-bottom: 14px;
+      }
+      .race-hero h2 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 48px;
+        letter-spacing: 3px;
+        color: var(--accent2);
+        line-height: 1;
+      }
+      .race-hero p {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 6px;
+      }
+      .race-target {
+        font-family: "DM Mono", monospace;
+        font-size: 22px;
+        color: var(--accent);
+        margin-top: 10px;
+      }
+
+      /* NUTRITION PANEL */
+      .nutri-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+        margin-bottom: 12px;
+      }
+      .nutri-card h3 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 26px;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+      }
+      .macro-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .macro-cell {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        text-align: center;
+      }
+      .macro-val {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 28px;
+        line-height: 1;
+      }
+      .macro-lbl {
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 1px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .mv-p {
+        color: var(--accent);
+      }
+      .mv-g {
+        color: var(--accent3);
+      }
+      .mv-l {
+        color: var(--accent2);
+      }
+
+      .rules-list {
+        list-style: none;
+      }
+      .rules-list li {
+        display: flex;
+        gap: 10px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .rules-list li:last-child {
+        border: none;
+      }
+      .rules-list li::before {
+        content: "→";
+        color: var(--accent);
+        font-family: "DM Mono", monospace;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      /* ANIMATIONS */
+      @keyframes up {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <div class="hero-eyebrow">Programme personnel · 3,5 semaines</div>
+      <h1>10<em>KM</em><br />BRUNOY</h1>
+      <div class="hero-loc">
+        📍 Brunoy · <strong>6 juin 2026</strong> · Objectif
+        <strong>55'00</strong>
+      </div>
+      <div class="chips">
+        <span class="chip chip-green">⚡ 5'30/km cible</span>
+        <span class="chip chip-orange">🔥 1900 kcal/j</span>
+        <span class="chip chip-blue">🏃 3 séances/sem</span>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showPanel('course')">
+        🏃 Course
+      </button>
+      <button class="tab" onclick="showPanel('nutrition')">🥗 Nutrition</button>
+      <button class="tab" onclick="showPanel('raceday')">🎽 Race Day</button>
+    </div>
+
+    <!-- ===== PANEL COURSE ===== -->
+    <div class="panel active" id="panel-course">
+      <!-- SEMAINE 1 -->
+      <div class="week-header">
+        <div class="week-title">SEMAINE 1</div>
+        <div class="week-badge wb-build">13–19 mai · Construction</div>
+      </div>
+
+      <!-- Lundi -->
+      <div class="day-card" onclick="toggle(this)">
+        <div class="day-header">
+          <span class="day-num">Lun</span>
+          <span class="day-name">Repos actif</span>
+          <span class="day-tag tag-rest">REST</span>
+          <svg
+            class="chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+        <div class="day-body">
+          <div class="sec-label">Récupération</div>
+          <div class="tip">
+            Marche 20–30 min, étirements doux. Hydratation : 2L minimum. C'est
+            ta journée de récup après le 8km d'hier.
+          </div>
+          <div class="sec-label">Alimentation</div>
+          <div class="meal-row">
+            <span class="meal-icon">☀️</span>
+            <div class="meal-info">
+              <div class="meal-name">Petit-déjeuner</div>
+              <div class="meal-desc">
+                Flocons d'avoine 60g + lait demi-écrémé + 1 banane + café
+              </div>
+            </div>
+            <span class="meal-kcal">380</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌤️</span>
+            <div class="meal-info">
+              <div class="meal-name">Déjeuner</div>
+              <div class="meal-desc">
+                Blanc de poulet 150g + riz basmati 80g (cru) + légumes vapeur
+              </div>
+            </div>
+            <span class="meal-kcal">480</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🍎</span>
+            <div class="meal-info">
+              <div class="meal-name">Collation</div>
+              <div class="meal-desc">Fromage blanc 0% 200g + 1 pomme</div>
+            </div>
+            <span class="meal-kcal">180</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌙</span>
+            <div class="meal-info">
+              <div class="meal-name">Dîner</div>
+              <div class="meal-desc">
+                Omelette 3 œufs + salade verte + tomates + filet d'huile d'olive
+              </div>
+            </div>
+            <span class="meal-kcal">420</span>
+          </div>
+          <div class="total-row">
+            <span>Total journée</span><span class="tv">~1 460 kcal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mardi -->
+      <div class="day-card" onclick="toggle(this)">
+        <div class="day-header">
+          <span class="day-num">Mar</span>
+          <span class="day-name">Sortie endurance</span>
+          <span class="day-tag tag-run">RUN</span>
+          <svg
+            class="chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+        <div class="day-body">
+          <div class="sec-label">Séance</div>
+          <div class="run-block">
+            <div class="run-block-title">Endurance fondamentale — 6 km</div>
+            <div class="run-block-desc">
+              Allure très confortable, tu dois pouvoir parler sans difficulté.
+              Objectif : construire l'aérobie de base et récupérer activement.
+            </div>
+            <div class="run-metas">
+              <span class="run-meta rm-green">6 km</span>
+              <span class="run-meta rm-blue">6'10–6'30/km</span>
+              <span class="run-meta rm-orange">~420 kcal</span>
+            </div>
+          </div>
+          <div class="sec-label">Alimentation jour de course</div>
+          <div class="meal-row">
+            <span class="meal-icon">☀️</span>
+            <div class="meal-info">
+              <div class="meal-name">Petit-déjeuner (2h avant)</div>
+              <div class="meal-desc">
+                Pain complet 2 tranches + beurre de cacahuète + banane + café
+              </div>
+            </div>
+            <span class="meal-kcal">420</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌤️</span>
+            <div class="meal-info">
+              <div class="meal-name">Déjeuner (après course)</div>
+              <div class="meal-desc">
+                Saumon 150g + quinoa 80g (cru) + brocolis + citron
+              </div>
+            </div>
+            <span class="meal-kcal">520</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🍎</span>
+            <div class="meal-info">
+              <div class="meal-name">Collation</div>
+              <div class="meal-desc">
+                Yaourt grec 150g + noix 20g + miel 1 càc
+              </div>
+            </div>
+            <span class="meal-kcal">230</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌙</span>
+            <div class="meal-info">
+              <div class="meal-name">Dîner</div>
+              <div class="meal-desc">
+                Poulet 150g + patate douce 200g + haricots verts
+              </div>
+            </div>
+            <span class="meal-kcal">480</span>
+          </div>
+          <div class="total-row">
+            <span>Total journée</span><span class="tv">~1 650 kcal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mercredi -->
+      <div class="day-card" onclick="toggle(this)">
+        <div class="day-header">
+          <span class="day-num">Mer</span>
+          <span class="day-name">Repos</span>
+          <span class="day-tag tag-rest">REST</span>
+          <svg
+            class="chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+        <div class="day-body">
+          <div class="tip">
+            Journée off complète. Marche légère si envie. Priorité : sommeil
+            7–8h, hydratation.
+          </div>
+          <div class="sec-label">Alimentation</div>
+          <div class="meal-row">
+            <span class="meal-icon">☀️</span>
+            <div class="meal-info">
+              <div class="meal-name">Petit-déjeuner</div>
+              <div class="meal-desc">
+                2 œufs brouillés + 1 tranche pain complet + café
+              </div>
+            </div>
+            <span class="meal-kcal">320</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌤️</span>
+            <div class="meal-info">
+              <div class="meal-name">Déjeuner</div>
+              <div class="meal-desc">
+                Thon 100g + riz 70g (cru) + tomates + concombre + olives
+              </div>
+            </div>
+            <span class="meal-kcal">440</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🍎</span>
+            <div class="meal-info">
+              <div class="meal-name">Collation</div>
+              <div class="meal-desc">Fromage blanc 0% 200g + 1 fruit</div>
+            </div>
+            <span class="meal-kcal">160</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌙</span>
+            <div class="meal-info">
+              <div class="meal-name">Dîner</div>
+              <div class="meal-desc">
+                Cabillaud 180g + légumes rôtis (courgette, poivron) + filet
+                huile d'olive
+              </div>
+            </div>
+            <span class="meal-kcal">380</span>
+          </div>
+          <div class="total-row">
+            <span>Total journée</span><span class="tv">~1 300 kcal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jeudi -->
+      <div class="day-card" onclick="toggle(this)">
+        <div class="day-header">
+          <span class="day-num">Jeu</span>
+          <span class="day-name">Fractionné court</span>
+          <span class="day-tag tag-frac">FRAC</span>
+          <svg
+            class="chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+        <div class="day-body">
+          <div class="sec-label">Séance</div>
+          <div class="frac-block">
+            <div class="run-block-title">6×400m avec récupération</div>
+            <div class="run-block-desc">
+              <strong>Échauffement :</strong> 10 min à 6'30/km<br />
+              <strong>6 × 400m</strong> à 4'50–5'00/km avec 1'30 de marche entre
+              chaque<br />
+              <strong>Retour au calme :</strong> 10 min à 6'30/km<br /><br />
+              Objectif : habituer tes jambes à courir plus vite que l'allure
+              cible.
+            </div>
+            <div class="run-metas">
+              <span class="run-meta rm-green">~6 km total</span>
+              <span class="run-meta rm-blue">400m à 4'50/km</span>
+              <span class="run-meta rm-orange">~480 kcal</span>
+            </div>
+          </div>
+          <div class="sec-label">Alimentation</div>
+          <div class="meal-row">
+            <span class="meal-icon">☀️</span>
+            <div class="meal-info">
+              <div class="meal-name">Petit-déjeuner</div>
+              <div class="meal-desc">
+                Flocons d'avoine 60g + lait + fruits rouges + café
+              </div>
+            </div>
+            <span class="meal-kcal">370</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌤️</span>
+            <div class="meal-info">
+              <div class="meal-name">Déjeuner (avant course, 2h avant)</div>
+              <div class="meal-desc">
+                Pâtes complètes 80g (cru) + thon 80g + sauce tomate maison
+              </div>
+            </div>
+            <span class="meal-kcal">490</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🍎</span>
+            <div class="meal-info">
+              <div class="meal-name">Collation post-course</div>
+              <div class="meal-desc">Banane + fromage blanc 150g</div>
+            </div>
+            <span class="meal-kcal">200</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌙</span>
+            <div class="meal-info">
+              <div class="meal-name">Dîner</div>
+              <div class="meal-desc">
+                Blanc de dinde 180g + lentilles 120g (cuites) + épinards
+              </div>
+            </div>
+            <span class="meal-kcal">460</span>
+          </div>
+          <div class="total-row">
+            <span>Total journée</span><span class="tv">~1 520 kcal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vendredi -->
+      <div class="day-card" onclick="toggle(this)">
+        <div class="day-header">
+          <span class="day-num">Ven</span>
+          <span class="day-name">Repos</span>
+          <span class="day-tag tag-rest">REST</span>
+          <svg
+            class="chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+        <div class="day-body">
+          <div class="tip">
+            Repos complet. Prépare ton mental pour la sortie longue du week-end.
+          </div>
+          <div class="sec-label">Alimentation</div>
+          <div class="meal-row">
+            <span class="meal-icon">☀️</span>
+            <div class="meal-info">
+              <div class="meal-name">Petit-déjeuner</div>
+              <div class="meal-desc">
+                2 œufs + avocat ½ + pain complet + café
+              </div>
+            </div>
+            <span class="meal-kcal">400</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌤️</span>
+            <div class="meal-info">
+              <div class="meal-name">Déjeuner</div>
+              <div class="meal-desc">
+                Poulet 150g + riz 80g (cru) + salade verte + tomates
+              </div>
+            </div>
+            <span class="meal-kcal">500</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🍎</span>
+            <div class="meal-info">
+              <div class="meal-name">Collation</div>
+              <div class="meal-desc">Fromage blanc 200g + amandes 20g</div>
+            </div>
+            <span class="meal-kcal">210</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌙</span>
+            <div class="meal-info">
+              <div class="meal-name">Dîner — Pré-charge glucides</div>
+              <div class="meal-desc">
+                Pâtes spaghetti 100g (cru) + sauce tomate + parmesan 20g
+              </div>
+            </div>
+            <span class="meal-kcal">500</span>
+          </div>
+          <div class="total-row">
+            <span>Total journée</span><span class="tv">~1 610 kcal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Samedi -->
+      <div class="day-card" onclick="toggle(this)">
+        <div class="day-header">
+          <span class="day-num">Sam</span>
+          <span class="day-name">Sortie longue</span>
+          <span class="day-tag tag-run">RUN</span>
+          <svg
+            class="chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+        <div class="day-body">
+          <div class="sec-label">Séance clé de la semaine</div>
+          <div class="run-block">
+            <div class="run-block-title">Sortie longue — 9 km</div>
+            <div class="run-block-desc">
+              <strong>Km 1–2 :</strong> 6'15/km (chauffe)<br />
+              <strong>Km 3–7 :</strong> 5'45/km (allure confortable)<br />
+              <strong>Km 8–9 :</strong> 5'30/km (finir fort)<br /><br />
+              Simule partiellement la distance de course. Ne force pas, écoute
+              ton corps.
+            </div>
+            <div class="run-metas">
+              <span class="run-meta rm-green">9 km</span>
+              <span class="run-meta rm-blue">~5'45 moy</span>
+              <span class="run-meta rm-orange">~630 kcal</span>
+            </div>
+          </div>
+          <div class="sec-label">Alimentation</div>
+          <div class="meal-row">
+            <span class="meal-icon">☀️</span>
+            <div class="meal-info">
+              <div class="meal-name">Petit-déjeuner (2h avant)</div>
+              <div class="meal-desc">
+                Flocons d'avoine 70g + banane + miel + café léger
+              </div>
+            </div>
+            <span class="meal-kcal">430</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌤️</span>
+            <div class="meal-info">
+              <div class="meal-name">Déjeuner récupération</div>
+              <div class="meal-desc">
+                Saumon 180g + patate douce 200g + haricots verts + huile olive
+              </div>
+            </div>
+            <span class="meal-kcal">560</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🍎</span>
+            <div class="meal-info">
+              <div class="meal-name">Collation</div>
+              <div class="meal-desc">Yaourt grec + 1 fruit + noix 15g</div>
+            </div>
+            <span class="meal-kcal">220</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌙</span>
+            <div class="meal-info">
+              <div class="meal-name">Dîner</div>
+              <div class="meal-desc">
+                Poulet 150g + riz 80g (cru) + légumes sautés
+              </div>
+            </div>
+            <span class="meal-kcal">500</span>
+          </div>
+          <div class="total-row">
+            <span>Total journée</span><span class="tv">~1 710 kcal</span>
+          </div>
+          <div class="tip">
+            Bois 500ml d'eau avant de partir + emporte une bouteille si + de 45
+            min.
+          </div>
+        </div>
+      </div>
+
+      <!-- Dimanche -->
+      <div class="day-card" onclick="toggle(this)">
+        <div class="day-header">
+          <span class="day-num">Dim</span>
+          <span class="day-name">Récupération totale</span>
+          <span class="day-tag tag-rest">REST</span>
+          <svg
+            class="chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+        <div class="day-body">
+          <div class="tip">
+            Journée off. Mousse musculaire au rouleau si tu en as un. Privilégie
+            les protéines pour réparer les fibres musculaires.
+          </div>
+          <div class="sec-label">Alimentation</div>
+          <div class="meal-row">
+            <span class="meal-icon">☀️</span>
+            <div class="meal-info">
+              <div class="meal-name">Petit-déjeuner</div>
+              <div class="meal-desc">
+                Œufs brouillés 3 + pain complet + café
+              </div>
+            </div>
+            <span class="meal-kcal">380</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌤️</span>
+            <div class="meal-info">
+              <div class="meal-name">Déjeuner</div>
+              <div class="meal-desc">
+                Bœuf haché 5% 150g + lentilles 120g cuites + tomates
+              </div>
+            </div>
+            <span class="meal-kcal">450</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🍎</span>
+            <div class="meal-info">
+              <div class="meal-name">Collation</div>
+              <div class="meal-desc">Fromage blanc 0% 200g + fruits rouges</div>
+            </div>
+            <span class="meal-kcal">160</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌙</span>
+            <div class="meal-info">
+              <div class="meal-name">Dîner</div>
+              <div class="meal-desc">
+                Cabillaud 200g + quinoa 80g (cru) + courgettes grillées
+              </div>
+            </div>
+            <span class="meal-kcal">430</span>
+          </div>
+          <div class="total-row">
+            <span>Total journée</span><span class="tv">~1 420 kcal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEMAINE 2 -->
+      <div class="week-header">
+        <div class="week-title">SEMAINE 2</div>
+        <div class="week-badge wb-peak">20–26 mai · Pic de forme</div>
+      </div>
+
+      <div class="day-card" onclick="toggle(this)">
+        <div class="day-header">
+          <span class="day-num">Lun</span>
+          <span class="day-name">Repos</span>
+          <span class="day-tag tag-rest">REST</span>
+          <svg
+            class="chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+        <div class="day-body">
+          <div class="tip">
+            Repos. La semaine 2 monte en intensité — garde de l'énergie.
+          </div>
+          <div class="sec-label">Alimentation standard repos</div>
+          <div class="meal-row">
+            <span class="meal-icon">☀️</span>
+            <div class="meal-info">
+              <div class="meal-name">Petit-déjeuner</div>
+              <div class="meal-desc">
+                Flocons d'avoine 60g + lait + 1 banane
+              </div>
+            </div>
+            <span class="meal-kcal">360</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌤️</span>
+            <div class="meal-info">
+              <div class="meal-name">Déjeuner</div>
+              <div class="meal-desc">
+                Blanc poulet 150g + riz 70g (cru) + légumes verts
+              </div>
+            </div>
+            <span class="meal-kcal">460</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🍎</span>
+            <div class="meal-info">
+              <div class="meal-name">Collation</div>
+              <div class="meal-desc">Fromage blanc 200g + 1 pomme</div>
+            </div>
+            <span class="meal-kcal">180</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌙</span>
+            <div class="meal-info">
+              <div class="meal-name">Dîner</div>
+              <div class="meal-desc">
+                Omelette 3 œufs + champignons + salade
+              </div>
+            </div>
+            <span class="meal-kcal">380</span>
+          </div>
+          <div class="total-row">
+            <span>Total journée</span><span class="tv">~1 380 kcal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card" onclick="toggle(this)">
+        <div class="day-header">
+          <span class="day-num">Mar</span>
+          <span class="day-name">Tempo run</span>
+          <span class="day-tag tag-run">RUN</span>
+          <svg
+            class="chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+        <div class="day-body">
+          <div class="sec-label">Séance</div>
+          <div class="run-block">
+            <div class="run-block-title">Tempo — 7 km à allure objectif</div>
+            <div class="run-block-desc">
+              <strong>Km 1 :</strong> 6'15/km (échauffement)<br />
+              <strong>Km 2–6 :</strong> 5'30/km pile — allure objectif course<br />
+              <strong>Km 7 :</strong> 6'00/km (retour calme)<br /><br />
+              C'est la séance la plus importante de ta préparation. Elle
+              t'apprend à tenir 5'30 dans la durée.
+            </div>
+            <div class="run-metas">
+              <span class="run-meta rm-green">7 km</span>
+              <span class="run-meta rm-blue">5'30/km cœur de séance</span>
+              <span class="run-meta rm-orange">~490 kcal</span>
+            </div>
+          </div>
+          <div class="sec-label">Alimentation</div>
+          <div class="meal-row">
+            <span class="meal-icon">☀️</span>
+            <div class="meal-info">
+              <div class="meal-name">Petit-déjeuner</div>
+              <div class="meal-desc">
+                Pain complet 2 tr. + beurre de cacahuète + banane + café
+              </div>
+            </div>
+            <span class="meal-kcal">430</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌤️</span>
+            <div class="meal-info">
+              <div class="meal-name">Déjeuner</div>
+              <div class="meal-desc">
+                Saumon 150g + pâtes 80g (cru) + courgettes
+              </div>
+            </div>
+            <span class="meal-kcal">540</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🍎</span>
+            <div class="meal-info">
+              <div class="meal-name">Collation post-run</div>
+              <div class="meal-desc">Banane + yaourt grec 150g</div>
+            </div>
+            <span class="meal-kcal">210</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌙</span>
+            <div class="meal-info">
+              <div class="meal-name">Dîner</div>
+              <div class="meal-desc">
+                Poulet 160g + riz 80g + haricots verts + huile olive
+              </div>
+            </div>
+            <span class="meal-kcal">510</span>
+          </div>
+          <div class="total-row">
+            <span>Total journée</span><span class="tv">~1 690 kcal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card" onclick="toggle(this)">
+        <div class="day-header">
+          <span class="day-num">Jeu</span>
+          <span class="day-name">Fractionné 8×400m</span>
+          <span class="day-tag tag-frac">FRAC</span>
+          <svg
+            class="chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+        <div class="day-body">
+          <div class="sec-label">Séance</div>
+          <div class="frac-block">
+            <div class="run-block-title">
+              8×400m — Progression par rapport S1
+            </div>
+            <div class="run-block-desc">
+              <strong>Échauffement :</strong> 10 min à 6'30/km<br />
+              <strong>8 × 400m</strong> à 4'50/km — récup 1'15 de marche entre
+              chaque<br />
+              <strong>Retour au calme :</strong> 10 min<br /><br />
+              2 répétitions de plus que la S1. Focus sur la régularité des
+              allures.
+            </div>
+            <div class="run-metas">
+              <span class="run-meta rm-green">~7 km total</span>
+              <span class="run-meta rm-blue">400m à 4'50/km</span>
+              <span class="run-meta rm-orange">~520 kcal</span>
+            </div>
+          </div>
+          <div class="sec-label">Alimentation</div>
+          <div class="meal-row">
+            <span class="meal-icon">☀️</span>
+            <div class="meal-info">
+              <div class="meal-name">Petit-déjeuner</div>
+              <div class="meal-desc">
+                Flocons d'avoine 70g + lait + fruits rouges + café
+              </div>
+            </div>
+            <span class="meal-kcal">400</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌤️</span>
+            <div class="meal-info">
+              <div class="meal-name">Déjeuner (2h avant)</div>
+              <div class="meal-desc">
+                Riz 80g (cru) + dinde 150g + sauce légère
+              </div>
+            </div>
+            <span class="meal-kcal">480</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🍎</span>
+            <div class="meal-info">
+              <div class="meal-name">Collation post-run</div>
+              <div class="meal-desc">Fromage blanc + banane</div>
+            </div>
+            <span class="meal-kcal">200</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌙</span>
+            <div class="meal-info">
+              <div class="meal-name">Dîner</div>
+              <div class="meal-desc">
+                Saumon 150g + lentilles 120g cuites + épinards
+              </div>
+            </div>
+            <span class="meal-kcal">490</span>
+          </div>
+          <div class="total-row">
+            <span>Total journée</span><span class="tv">~1 570 kcal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card" onclick="toggle(this)">
+        <div class="day-header">
+          <span class="day-num">Sam</span>
+          <span class="day-name">Sortie longue ultime</span>
+          <span class="day-tag tag-run">RUN</span>
+          <svg
+            class="chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+        <div class="day-body">
+          <div class="sec-label">
+            Séance clé — La plus longue avant la course
+          </div>
+          <div class="run-block">
+            <div class="run-block-title">Sortie longue — 10 km complets</div>
+            <div class="run-block-desc">
+              <strong>Km 1–2 :</strong> 6'15/km<br />
+              <strong>Km 3–8 :</strong> 5'40/km<br />
+              <strong>Km 9–10 :</strong> 5'30/km<br /><br />
+              Tu boucles la distance de course à l'entraînement. Pas besoin de
+              chronos parfaits — l'objectif c'est finir en forme. C'est ta vraie
+              répétition générale.
+            </div>
+            <div class="run-metas">
+              <span class="run-meta rm-green">10 km</span>
+              <span class="run-meta rm-blue">~5'40 moy</span>
+              <span class="run-meta rm-orange">~720 kcal</span>
+            </div>
+          </div>
+          <div class="sec-label">Alimentation</div>
+          <div class="meal-row">
+            <span class="meal-icon">☀️</span>
+            <div class="meal-info">
+              <div class="meal-name">Petit-déjeuner (2h avant)</div>
+              <div class="meal-desc">Flocons 70g + banane + miel + café</div>
+            </div>
+            <span class="meal-kcal">440</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌤️</span>
+            <div class="meal-info">
+              <div class="meal-name">Déjeuner récup important</div>
+              <div class="meal-desc">
+                Pâtes 100g (cru) + saumon 150g + brocolis + parmesan
+              </div>
+            </div>
+            <span class="meal-kcal">590</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🍎</span>
+            <div class="meal-info">
+              <div class="meal-name">Collation</div>
+              <div class="meal-desc">Yaourt grec + noix 20g + miel</div>
+            </div>
+            <span class="meal-kcal">240</span>
+          </div>
+          <div class="meal-row">
+            <span class="meal-icon">🌙</span>
+            <div class="meal-info">
+              <div class="meal-name">Dîner</div>
+              <div class="meal-desc">Poulet 180g + riz 80g (cru) + légumes</div>
+            </div>
+            <span class="meal-kcal">530</span>
+          </div>
+          <div class="total-row">
+            <span>Total journée</span><span class="tv">~1 800 kcal</span>
+          </div>
+          <div class="tip">
+            C'est ta plus grosse sortie. Récupère bien les 2 jours suivants.
+          </div>
+        </div>
+      </div>
+
+      <!-- SEMAINE 3 -->
+      <div class="week-header">
+        <div class="week-title">SEMAINE 3</div>
+        <div class="week-badge wb-taper">27 mai–6 juin · Affûtage</div>
+      </div>
+
+      <div class="day-card" onclick="toggle(this)">
+        <div class="day-header">
+          <span class="day-num">Mar</span>
+          <span class="day-name">Sortie courte allure course</span>
+          <span class="day-tag tag-run">RUN</span>
+          <svg
+            class="chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+        <div class="day-body">
+          <div class="sec-label">Séance</div>
+          <div class="run-block">
+            <div class="run-block-title">
+              5 km — dont 3 km à allure objectif
+            </div>
+            <div class="run-block-desc">
+              <strong>Km 1 :</strong> 6'15/km (échauffement)<br />
+              <strong>Km 2–4 :</strong> 5'30/km exactement<br />
+              <strong>Km 5 :</strong> 6'00/km (cool down)<br /><br />
+              Volume réduit, qualité maintenue. L'objectif est de garder les
+              sensations à 5'30 sans fatiguer.
+            </div>
+            <div class="run-metas">
+              <span class="run-meta rm-green">5 km</span>
+              <span class="run-meta rm-blue">5'30/km cœur</span>
+              <span class="run-meta rm-orange">~360 kcal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card" onclick="toggle(this)">
+        <div class="day-header">
+          <span class="day-num">Jeu</span>
+          <span class="day-name">Fractionné léger</span>
+          <span class="day-tag tag-frac">FRAC</span>
+          <svg
+            class="chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+        <div class="day-body">
+          <div class="sec-label">Séance</div>
+          <div class="frac-block">
+            <div class="run-block-title">4×400m — Réduction de charge</div>
+            <div class="run-block-desc">
+              <strong>Échauffement :</strong> 10 min<br />
+              <strong>4 × 400m</strong> à 4'50/km — récup 2 min marche<br />
+              <strong>Retour calme :</strong> 10 min<br /><br />
+              Moitié moins de répétitions que S2. Le but est de garder les
+              jambes "vives" sans accumuler de fatigue.
+            </div>
+            <div class="run-metas">
+              <span class="run-meta rm-green">~4,5 km total</span>
+              <span class="run-meta rm-blue">Léger</span>
+              <span class="run-meta rm-orange">~340 kcal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card" onclick="toggle(this)">
+        <div class="day-header">
+          <span class="day-num">Sam</span>
+          <span class="day-name">Sortie de réveil</span>
+          <span class="day-tag tag-run">RUN</span>
+          <svg
+            class="chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+        <div class="day-body">
+          <div class="sec-label">Dernière séance avant la course</div>
+          <div class="run-block">
+            <div class="run-block-title">3 km très facile</div>
+            <div class="run-block-desc">
+              Uniquement pour activer les jambes et garder le rythme. Allure
+              6'30/km, pas plus vite. Pas de fatigue, juste du plaisir.<br /><br />
+              <strong>Dimanche 5 juin :</strong> repos complet. Prépare ta
+              tenue, dormir tôt.
+            </div>
+            <div class="run-metas">
+              <span class="run-meta rm-green">3 km</span>
+              <span class="run-meta rm-blue">6'30/km</span>
+              <span class="run-meta rm-orange">~200 kcal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PANEL NUTRITION ===== -->
+    <div class="panel" id="panel-nutrition">
+      <div class="nutri-card">
+        <h3>Tes cibles nutritionnelles</h3>
+        <p style="font-size: 13px; color: var(--muted); line-height: 1.6">
+          Basé sur ton profil (90+ kg, objectif perte de poids + performance).
+          Jours de course = +200 kcal.
+        </p>
+        <div class="macro-grid">
+          <div class="macro-cell">
+            <div class="macro-val mv-p">
+              160<span style="font-size: 18px">g</span>
+            </div>
+            <div class="macro-lbl">Protéines</div>
+          </div>
+          <div class="macro-cell">
+            <div class="macro-val mv-g">
+              180<span style="font-size: 18px">g</span>
+            </div>
+            <div class="macro-lbl">Glucides</div>
+          </div>
+          <div class="macro-cell">
+            <div class="macro-val mv-l">
+              55<span style="font-size: 18px">g</span>
+            </div>
+            <div class="macro-lbl">Lipides</div>
+          </div>
+        </div>
+        <div
+          style="
+            margin-top: 12px;
+            padding: 10px 12px;
+            background: rgba(200, 255, 71, 0.06);
+            border: 1px solid rgba(200, 255, 71, 0.15);
+            border-radius: 9px;
+            font-family: &quot;DM Mono&quot;, monospace;
+            font-size: 13px;
+            text-align: center;
+          "
+        >
+          Repos : ~1 400 kcal &nbsp;|&nbsp; Course : ~1 700 kcal &nbsp;|&nbsp;
+          Long run : ~1 900 kcal
+        </div>
+      </div>
+
+      <div class="nutri-card">
+        <h3>Règles fondamentales</h3>
+        <ul class="rules-list">
+          <li>
+            Mange 2h minimum avant chaque sortie — jamais le ventre plein ni à
+            jeun
+          </li>
+          <li>
+            Après chaque run : protéines dans les 30 minutes (yaourt grec,
+            fromage blanc, œufs)
+          </li>
+          <li>
+            Hydratation : 2,5L d'eau par jour minimum, 3L les jours de course
+          </li>
+          <li>
+            Glucides en pré-course (pâtes, riz, avoine) — pas de graisses
+            lourdes la veille
+          </li>
+          <li>
+            Évite les repas très gras ou très épicés la veille et le matin de
+            chaque sortie
+          </li>
+          <li>Alcool zéro la semaine de la course (à partir du 1er juin)</li>
+          <li>
+            Le vendredi 5 juin : dîner pâtes + sauce tomate, pas de fibre en
+            excès
+          </li>
+        </ul>
+      </div>
+
+      <div class="nutri-card">
+        <h3>Matin race day — 6 juin</h3>
+        <div class="meal-row">
+          <span class="meal-icon">⏰</span>
+          <div class="meal-info">
+            <div class="meal-name">2h30 avant le départ</div>
+            <div class="meal-desc">
+              Flocons d'avoine 60g + 1 banane + miel 1 càc + café léger. Pas de
+              lait entier, pas de beurre.
+            </div>
+          </div>
+          <span class="meal-kcal">380</span>
+        </div>
+        <div class="meal-row">
+          <span class="meal-icon">🍌</span>
+          <div class="meal-info">
+            <div class="meal-name">30 min avant le départ</div>
+            <div class="meal-desc">
+              1 banane mûre ou 1 barre de céréales simple (Gerblé, Régal du
+              matin)
+            </div>
+          </div>
+          <span class="meal-kcal">100</span>
+        </div>
+        <div class="meal-row">
+          <span class="meal-icon">💧</span>
+          <div class="meal-info">
+            <div class="meal-name">Hydratation matin</div>
+            <div class="meal-desc">
+              500ml d'eau dès le réveil, 200ml avant le départ. Pas besoin de
+              gel sur 10km.
+            </div>
+          </div>
+          <span class="meal-kcal">0</span>
+        </div>
+        <div class="tip">
+          Après l'arrivée : eau, banane, protéines dans les 20 min. Tu auras
+          bien mérité un vrai repas ensuite 🏅
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PANEL RACE DAY ===== -->
+    <div class="panel" id="panel-raceday">
+      <div class="race-hero">
+        <h2>6 JUIN 2026</h2>
+        <p>📍 Brunoy · 10 kilomètres</p>
+        <div class="race-target">🎯 Objectif : 55'00 min</div>
+      </div>
+
+      <div class="nutri-card">
+        <h3>Stratégie d'allure</h3>
+        <ul class="rules-list">
+          <li>
+            <strong>Km 0–2 :</strong> Pars à 5'45/km — plus lent que prévu. La
+            foule, l'adrénaline et le froid font partir trop vite. Résiste.
+          </li>
+          <li>
+            <strong>Km 2–7 :</strong> Installe-toi à 5'30/km. C'est ton rythme
+            de croisière. Respiration régulière, relâche les épaules.
+          </li>
+          <li>
+            <strong>Km 7–9 :</strong> Si tu te sens bien, descends à 5'20/km. Si
+            tu souffres, maintiens 5'30.
+          </li>
+          <li>
+            <strong>Km 9–10 :</strong> Tout donner. Accélération finale sur les
+            500 derniers mètres.
+          </li>
+        </ul>
+      </div>
+
+      <div class="nutri-card">
+        <h3>Checklist la veille</h3>
+        <ul class="rules-list">
+          <li>Dossard récupéré et épinglé sur le t-shirt</li>
+          <li>Chaussures portées à l'entraînement (pas de nouvelles !)</li>
+          <li>Chaussettes techniques anti-ampoules</li>
+          <li>Tenue légère prévue — vérifie la météo Brunoy le 5 juin</li>
+          <li>Réveil posé 2h30 avant le départ estimé</li>
+          <li>Pâtes le soir, coucher avant 22h30</li>
+        </ul>
+      </div>
+
+      <div class="nutri-card">
+        <h3>Splits cibles</h3>
+        <ul class="rules-list">
+          <li><strong>Km 1</strong> — 5'45 (départ prudent)</li>
+          <li><strong>Km 2</strong> — 5'40</li>
+          <li><strong>Km 3</strong> — 5'30 ✓</li>
+          <li><strong>Km 5</strong> — 27'30 au passage (mi-course)</li>
+          <li><strong>Km 7</strong> — 38'30 au passage</li>
+          <li><strong>Km 10</strong> — 55'00 à l'arrivée 🏁</li>
+        </ul>
+        <div class="tip">
+          Note ces temps sur ton poignet au marqueur ou utilise une montre GPS
+          avec alertes d'allure.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function showPanel(name) {
+        document
+          .querySelectorAll(".panel")
+          .forEach((p) => p.classList.remove("active"));
+        document
+          .querySelectorAll(".tab")
+          .forEach((t) => t.classList.remove("active"));
+        document.getElementById("panel-" + name).classList.add("active");
+        event.target.classList.add("active");
+      }
+
+      function toggle(card) {
+        card.classList.toggle("open");
+      }
+    </script>
+  </body>
+</html>
